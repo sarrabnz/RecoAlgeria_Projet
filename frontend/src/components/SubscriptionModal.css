@@ -1,0 +1,46 @@
+.sub-modal {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 36px 32px;
+  width: 100%; max-width: 640px; position: relative;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), var(--shadow-purple);
+  max-height: 90vh; overflow-y: auto;
+}
+.sub-modal__header { margin-bottom: 28px; }
+.sub-steps { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.sub-step { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+.sub-step.active { color: var(--green-light); }
+.sub-step span { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+.sub-step.active span { background: var(--green); border-color: var(--green); color: #fff; }
+.sub-step-line { flex: 1; height: 1px; background: var(--border); }
+.sub-modal__title { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.plan-card {
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; cursor: pointer;
+  transition: all 0.2s; position: relative;
+}
+.plan-card:hover { border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.06); }
+.plan-card--selected { border-color: var(--green) !important; background: rgba(34,197,94,0.1) !important; }
+.plan-card--highlight { border-color: rgba(34,197,94,0.2); }
+.plan-badge { position: absolute; top: -8px; right: 12px; background: var(--green); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 12px; letter-spacing: 0.05em; }
+.plan-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.plan-radio-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.plan-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+.plan-price { font-size: 1.3rem; font-weight: 800; color: var(--green-light); margin-bottom: 2px; }
+.plan-price span { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+.plan-desc { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 10px; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.plan-features li { font-size: 0.78rem; color: var(--text-secondary); }
+.plan-summary { display: flex; align-items: center; gap: 12px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 20px; font-size: 0.9rem; }
+.plan-summary span { color: var(--text-secondary); }
+.plan-summary strong { flex: 1; }
+.card-form { display: flex; flex-direction: column; gap: 14px; }
+.card-input-wrap { position: relative; }
+.card-input-wrap .input-field { padding-right: 40px; }
+.card-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.secure-note { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 12px; }
+@media (max-width: 600px) {
+  .plans-grid { grid-template-columns: 1fr; }
+  .sub-modal { padding: 24px 16px; }
+}

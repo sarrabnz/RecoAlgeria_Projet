@@ -1,0 +1,143 @@
+/* ── Auth Modal v5 ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal {
+  background: #0a1512;
+  border: 1px solid rgba(34,197,94,0.22);
+  border-radius: 20px; padding: 36px 32px;
+  width: 100%; max-width: 440px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(34,197,94,0.08), 0 0 60px rgba(34,197,94,0.04);
+  position: relative; max-height: 90vh; overflow-y: auto;
+}
+.fade-in { animation: fadeInModal 0.22s ease both; }
+@keyframes fadeInModal { from{opacity:0;transform:translateY(16px) scale(0.98)} to{opacity:1;transform:none} }
+
+.modal__close {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: #94a3b8; border-radius: 8px; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: 0.2s;
+}
+.modal__close:hover { background: rgba(255,255,255,0.12); color: #f1f5f9; }
+
+.modal__logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800;
+  color: #f1f5f9; margin-bottom: 24px;
+}
+.modal__logo-icon { color: #22c55e; }
+.modal__logo .acc { color: #22c55e; }
+
+.modal__tabs {
+  display: flex; gap: 4px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 4px;
+  margin-bottom: 24px;
+}
+.modal__tabs button {
+  flex: 1; background: none; border: none; border-radius: 7px;
+  padding: 9px 16px; font-size: 0.9rem; font-weight: 600;
+  color: #64748b; cursor: pointer; transition: 0.2s;
+}
+.modal__tabs button.active { background: #22c55e; color: #fff; }
+.modal__tabs button:not(.active):hover { color: #f1f5f9; }
+
+.modal__body { display: flex; flex-direction: column; gap: 16px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.82rem; font-weight: 600; color: #94a3b8;
+}
+.label-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.label-row .label { margin: 0; }
+.forgot-link {
+  background: none; border: none; font-size: 0.78rem;
+  color: #22c55e; cursor: pointer; padding: 0;
+  transition: color 0.2s;
+}
+.forgot-link:hover { color: #4ade80; text-decoration: underline; }
+
+.input-field {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 11px 14px; font-size: 0.93rem; color: #f1f5f9;
+  outline: none; transition: 0.2s; width: 100%; box-sizing: border-box;
+}
+.input-field::placeholder { color: #475569; }
+.input-field:focus { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.06); }
+
+.error-msg {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25);
+  color: #fca5a5; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem;
+}
+.success-msg {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25);
+  color: #86efac; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem;
+}
+
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff; border: none; border-radius: 10px;
+  padding: 13px 20px; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; width: 100%;
+  box-shadow: 0 4px 16px rgba(34,197,94,0.3); transition: 0.2s;
+}
+.btn-primary:hover:not(:disabled) { box-shadow: 0 6px 24px rgba(34,197,94,0.5); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.spin-icon { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.modal__switch {
+  text-align: center; font-size: 0.83rem; color: #64748b; margin: 0;
+}
+.modal__switch button {
+  background: none; border: none; color: #22c55e; cursor: pointer;
+  font-size: 0.83rem; font-weight: 600; padding: 0;
+}
+.modal__switch button:hover { color: #4ade80; text-decoration: underline; }
+
+/* ── FORGOT / CONFIRM VIEWS ── */
+.modal__header-info {
+  text-align: center; padding: 8px 0 8px;
+}
+.modal__header-icon { color: #22c55e; margin: 0 auto 12px; display: block; }
+.modal__header-info h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: #f1f5f9; margin: 0 0 8px; }
+.modal__header-info p { font-size: 0.85rem; color: #64748b; margin: 0; }
+
+.modal__confirm {
+  text-align: center; padding: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.confirm-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.confirm-icon--success { background: rgba(34,197,94,0.15); color: #22c55e; }
+.confirm-icon--teal { background: rgba(20,184,166,0.15); color: #2dd4bf; }
+.modal__confirm h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: #f1f5f9; margin: 0; }
+.modal__confirm p { font-size: 0.88rem; color: #64748b; line-height: 1.6; margin: 0; max-width: 320px; }
+.modal__confirm p strong { color: #e2e8f0; }
+.modal__confirm .btn-primary { width: auto; padding: 12px 28px; margin-top: 4px; }
+
+.modal__back-link {
+  background: none; border: none; color: #64748b; font-size: 0.83rem;
+  cursor: pointer; text-align: center; width: 100%; padding: 4px;
+  transition: color 0.2s;
+}
+.modal__back-link:hover { color: #22c55e; }
+
+/* ── PASSWORD STRENGTH ── */
+.pwd-strength { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.pwd-strength__bars { display: flex; gap: 4px; flex: 1; }
+.pwd-strength__bar { height: 4px; flex: 1; border-radius: 2px; transition: background 0.3s; }
+.pwd-strength__label { font-size: 0.72rem; font-weight: 600; min-width: 40px; }
